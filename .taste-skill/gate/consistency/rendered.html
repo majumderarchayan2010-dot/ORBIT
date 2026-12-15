@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="pill" data-motion="" class="m-enter m-enter-done" data-mode="light" style="--g-kl: 1.000; --g-k: 1.000; --g-kp: 0.080; --g-kd: 1.000;"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ORBIT — Your personal digital universe</title>
+<meta name="description" content="ORBIT is a spatial workspace for projects, notes, tasks and bookmarks. Map how your work connects in one canvas.">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ORBIT — Your personal digital universe">
+<meta property="og:description" content="Map projects, notes, tasks and bookmarks as one connected canvas.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef0f3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&amp;family=Funnel+Sans:wght@400..600&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #eef0f3; --p-surface: #e2e5ea; --p-ink: #0b0c0e; --p-muted: #5d6470;
+  --p-accent: #1f2de6; --p-accent-ink: #ffffff; --p-action: #1f2de6; --p-action-ink: #ffffff;
+  --p-inv-bg: #0b0c0e; --p-inv-surface: #17181a; --p-inv-ink: #eef0f3; --p-inv-muted: #8e8f92;
+  --p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #eef0f3; --p-inv-action-ink: #0b0c0e;
+  --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-text: "Funnel Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="app.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#canvas">Skip to canvas</a>
+
+<div class="orbit-shell" id="app">
+  <!-- Top presence bar -->
+  <header class="topbar" aria-label="Workspace header">
+    <div class="topbar__left">
+      <button class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Collapse sidebar" aria-expanded="true">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"></path></svg>
+      </button>
+      <a class="brand" href="#canvas" aria-label="ORBIT home">
+        <span class="brand__mark" aria-hidden="true"><span></span></span>
+        <span class="brand__name">ORBIT</span>
+      </a>
+      <span class="topbar__divider" aria-hidden="true"></span>
+      <div class="workspace-chip">
+        <span class="workspace-chip__avatar">P</span>
+        <span class="workspace-chip__text"><strong>Personal Universe</strong><span>Private workspace</span></span>
+        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </div>
+    </div>
+
+    <div class="topbar__center">
+      <button class="search-trigger" id="searchTrigger" aria-label="Open command palette">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"></circle><path d="M13 13l4 4"></path></svg>
+        <span>Search anything…</span>
+        <kbd>⌘ K</kbd>
+      </button>
+    </div>
+
+    <div class="topbar__right">
+      <div class="presence" aria-label="3 collaborators online">
+        <span class="avatar avatar--a" title="Maya Chen">MC<span class="presence-dot"></span></span>
+        <span class="avatar avatar--b" title="Theo Grant">TG<span class="presence-dot"></span></span>
+        <span class="avatar avatar--c" title="You">YO<span class="presence-dot presence-dot--you"></span></span>
+        <span class="presence__count">3 online</span>
+      </div>
+      <button class="btn btn--primary share-btn" id="shareBtn" aria-haspopup="true" aria-expanded="false">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3M10 3L6.5 6.5M10 3l3.5 3.5M5 11v5h10v-5"></path></svg>
+        Share Workspace
+      </button>
+      <div class="share-popover" id="sharePopover" role="dialog" aria-label="Share workspace" hidden="">
+        <div class="share-popover__head"><strong>Share this universe</strong><span>Anyone with the link can view</span></div>
+        <div class="share-popover__row"><span class="link-icon">↗</span><code>orbit.app/p/personal-universe</code><button class="mini-btn" data-action="copy-link">Copy</button></div>
+        <p class="share-popover__hint">Live cursors and presence are simulated in this UI demo.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Workspace sidebar -->
+  <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+    <div class="sidebar__inner">
+      <div class="sidebar__filter">
+        <label for="quickFilter">Quick filter nodes</label>
+        <div class="sidebar__search">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"></circle><path d="M13 13l4 4"></path></svg>
+        <input id="quickFilter" type="search" placeholder="Quick filter…" autocomplete="off">
+        <kbd>/</kbd>
+        </div>
+      </div>
+
+      <nav class="nav-tree" aria-label="Spaces">
+        <p class="nav-tree__label">Spaces</p>
+        <button class="nav-item is-active" data-view="all" data-action="switch-view">
+          <span class="nav-item__icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><circle cx="10" cy="10" r="1.5"></circle></svg></span>
+          <span class="nav-item__text">All nodes</span><span class="nav-item__count">24</span>
+        </button>
+        <button class="nav-item" data-view="workspace" data-action="switch-view">
+          <span class="nav-item__icon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"></rect><path d="M3 8h14"></path></svg></span>
+          <span class="nav-item__text">Shared Workspaces</span><span class="nav-item__count">4</span>
+        </button>
+        <button class="nav-item" data-view="project" data-action="switch-view">
+          <span class="nav-item__icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5h5l1.5 2H16v8H4z"></path></svg></span>
+          <span class="nav-item__text">Projects</span><span class="nav-item__count">8</span>
+        </button>
+        <button class="nav-item" data-view="note" data-action="switch-view">
+          <span class="nav-item__icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h7l3 3v10H5z"></path><path d="M12 3.5v3h3M7.5 10h5M7.5 13h3"></path></svg></span>
+          <span class="nav-item__text">Notes</span><span class="nav-item__count">7</span>
+        </button>
+        <button class="nav-item" data-view="task" data-action="switch-view">
+          <span class="nav-item__icon"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="2"></rect><path d="M7 10l2 2 4-4"></path></svg></span>
+          <span class="nav-item__text">Tasks</span><span class="nav-item__count">9</span>
+        </button>
+        <button class="nav-item" data-view="bookmark" data-action="switch-view">
+          <span class="nav-item__icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5h8v13l-4-3-4 3z"></path></svg></span>
+          <span class="nav-item__text">Bookmarks</span><span class="nav-item__count">6</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__section">
+        <p class="nav-tree__label">Recent</p>
+        <button class="recent-item" data-node="orbit-launch" data-action="open-node"><span class="recent-item__dot recent-item__dot--project"></span>Orbit launch</button>
+        <button class="recent-item" data-node="brand-notes" data-action="open-node"><span class="recent-item__dot recent-item__dot--note"></span>Brand notes</button>
+        <button class="recent-item" data-node="qa-pass" data-action="open-node"><span class="recent-item__dot recent-item__dot--task"></span>QA pass</button>
+      </div>
+
+      <div class="sidebar__foot">
+        <div class="storage"><span>Workspace storage</span><span>38%</span></div>
+        <div class="storage__bar"><span></span></div>
+        <button class="nav-item nav-item--muted" data-action="placeholder"><span class="nav-item__icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="2.5"></circle><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.5 4.5l1.5 1.5M14 14l1.5 1.5M15.5 4.5L14 6M6 14l-1.5 1.5"></path></svg></span><span class="nav-item__text">Settings</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main spatial canvas -->
+  <main class="canvas-area" id="canvas" aria-label="Spatial knowledge canvas">
+    <div class="canvas-toolbar">
+      <div class="canvas-title">
+        <span class="canvas-title__eyebrow">Personal Universe</span>
+        <h1>Your personal digital universe</h1>
+        <p><span id="visibleCount">12</span> nodes · <span id="activeViewLabel">all types</span></p>
+      </div>
+
+      <div class="canvas-controls">
+        <div class="view-toggle" role="group" aria-label="Canvas dimension">
+          <button class="view-toggle__btn is-active" data-mode="2d" data-action="set-mode" aria-pressed="true">2D</button>
+          <button class="view-toggle__btn" data-mode="3d" data-action="set-mode" aria-pressed="false">3D</button>
+        </div>
+        <div class="zoom-group" role="group" aria-label="Zoom controls">
+          <button class="icon-btn" id="zoomOut" aria-label="Zoom out">−</button>
+          <span class="zoom-level" id="zoomLevel">100%</span>
+          <button class="icon-btn" id="zoomIn" aria-label="Zoom in">+</button>
+          <button class="icon-btn" id="zoomReset" aria-label="Reset view" title="Reset view">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9a6 6 0 1 1 1.8 4.3M4 14V9h5"></path></svg>
+          </button>
+        </div>
+        <button class="btn btn--secondary add-node-btn" id="addNodeBtn" data-action="placeholder">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"></path></svg>
+          Add node
+        </button>
+      </div>
+    </div>
+
+    <div class="canvas-viewport" id="canvasViewport">
+      <div class="canvas-world" id="canvasWorld" style="transform: scale(1);">
+        <svg class="edge-layer" id="edgeLayer" viewBox="0 0 1400 860" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="is-highlight" d="M700.0 404.2 Q525.0 283.0 350.0 197.8"></path><path class="is-highlight" d="M700.0 404.2 Q854.0 287.3 1008.0 206.4"></path><path class="is-highlight" d="M700.0 404.2 Q889.0 424.9 1078.0 481.6"></path><path class="is-highlight" d="M700.0 404.2 Q560.0 485.1 420.0 602.0"></path><path class="is-highlight" d="M700.0 404.2 Q784.0 510.9 868.0 653.6"></path><path class="is-highlight" d="M700.0 404.2 Q735.0 261.5 770.0 154.8"></path><path class="" d="M350.0 197.8 Q560.0 158.3 770.0 154.8"></path><path class="" d="M350.0 197.8 Q301.0 278.7 252.0 395.6"></path><path class="" d="M1008.0 206.4 Q1043.0 326.0 1078.0 481.6"></path><path class="" d="M1008.0 206.4 Q1120.0 257.2 1232.0 344.0"></path><path class="" d="M1078.0 481.6 Q1155.0 394.8 1232.0 344.0"></path><path class="" d="M1078.0 481.6 Q1148.0 532.4 1218.0 619.2"></path><path class="" d="M420.0 602.0 Q336.0 480.8 252.0 395.6"></path><path class="" d="M420.0 602.0 Q504.0 644.2 588.0 722.4"></path><path class="" d="M868.0 653.6 Q728.0 670.0 588.0 722.4"></path><path class="" d="M868.0 653.6 Q532.0 670.0 196.0 722.4"></path></svg>
+        <div class="node-layer" id="nodeLayer">
+    <button class="node-card node-card--hub is-selected" data-node="orbit-launch" data-action="open-node" style="left:50%;top:47%;--node-color:#1f2de6">
+      <span class="node-card__top">
+        <span class="node-card__icon"><svg viewBox="0 0 20 20"><path d="M4 5.5h5l1.5 2H16v8H4z"></path></svg></span>
+        <span class="node-card__type">Project</span>
+      </span>
+      <span class="node-card__title">Orbit launch</span>
+      <span class="node-card__meta"><span>12 items</span><span class="node-card__tag">Q4</span></span>
+    </button>
+    <button class="node-card" data-node="brand-notes" data-action="open-node" style="left:25%;top:23%;--node-color:#3f6a92">
+      <span class="node-card__top">
+        <span class="node-card__icon"><svg viewBox="0 0 20 20"><path d="M5 3.5h7l3 3v10H5z"></path><path d="M12 3.5v3h3M7.5 10h5M7.5 13h3"></path></svg></span>
+        <span class="node-card__type">Note</span>
+      </span>
+      <span class="node-card__title">Brand notes</span>
+      <span class="node-card__meta"><span>Edited 2h ago</span><span class="node-card__tag">Note</span></span>
+    </button>
+    <button class="node-card" data-node="qa-pass" data-action="open-node" style="left:72%;top:24%;--node-color:#b26a2c">
+      <span class="node-card__top">
+        <span class="node-card__icon"><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" rx="2"></rect><path d="M7 10l2 2 4-4"></path></svg></span>
+        <span class="node-card__type">Task</span>
+      </span>
+      <span class="node-card__title">QA pass</span>
+      <span class="node-card__meta"><span>Due Fri</span><span class="node-card__tag">In progress</span></span>
+    </button>
+    <button class="node-card" data-node="design-system" data-action="open-node" style="left:77%;top:56%;--node-color:#1f2de6">
+      <span class="node-card__top">
+        <span class="node-card__icon"><svg viewBox="0 0 20 20"><path d="M4 5.5h5l1.5 2H16v8H4z"></path></svg></span>
+        <span class="node-card__type">Project</span>
+      </span>
+      <span class="node-card__title">Design system</span>
+      <span class="node-card__meta"><span>8 items</span><span class="node-card__tag">Project</span></span>
+    </button>
+    <button class="node-card" data-node="research" data-action="open-node" style="left:30%;top:70%;--node-color:#3f6a92">
+      <span class="node-card__top">
+        <span class="node-card__icon"><svg viewBox="0 0 20 20"><path d="M5 3.5h7l3 3v10H5z"></path><path d="M12 3.5v3h3M7.5 10h5M7.5 13h3"></path></svg></span>
+        <span class="node-card__type">Note</span>
+      </span>
+      <span class="node-card__title">User research</span>
+      <span class="node-card__meta"><span>6 pages</span><span class="node-card__tag">Note</span></span>
+    </button>
+    <button class="node-card" data-node="linear-ref" data-action="open-node" style="left:55%;top:18%;--node-color:#6b5a49">
+      <span class="node-card__top">
+        <span class="node-card__icon"><svg viewBox="0 0 20 20"><path d="M6 3.5h8v13l-4-3-4 3z"></path></svg></span>
+        <span class="node-card__type">Bookmark</span>
+      </span>
+      <span class="node-card__title">Linear — UI patterns</span>
+      <span class="node-card__meta"><span>linear.app</span><span class="node-card__tag">Saved</span></span>
+    </button>
+    <button class="node-card" data-node="roadmap" data-action="open-node" style="left:18%;top:46%;--node-color:#1f2de6">
+      <span class="node-card__top">
+        <span class="node-card__icon"><svg viewBox="0 0 20 20"><path d="M4 5.5h5l1.5 2H16v8H4z"></path></svg></span>
+        <span class="node-card__type">Project</span>
+      </span>
+      <span class="node-card__title">2026 roadmap</span>
+      <span class="node-card__meta"><span>18 items</span><span class="node-card__tag">Project</span></span>
+    </button>
+    <button class="node-card" data-node="copy-draft" data-action="open-node" style="left:62%;top:76%;--node-color:#3f6a92">
+      <span class="node-card__top">
+        <span class="node-card__icon"><svg viewBox="0 0 20 20"><path d="M5 3.5h7l3 3v10H5z"></path><path d="M12 3.5v3h3M7.5 10h5M7.5 13h3"></path></svg></span>
+        <span class="node-card__type">Note</span>
+      </span>
+      <span class="node-card__title">Homepage copy</span>
+      <span class="node-card__meta"><span>Edited today</span><span class="node-card__tag">Draft</span></span>
+    </button>
+    <button class="node-card" data-node="ship-check" data-action="open-node" style="left:88%;top:40%;--node-color:#b26a2c">
+      <span class="node-card__top">
+        <span class="node-card__icon"><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" rx="2"></rect><path d="M7 10l2 2 4-4"></path></svg></span>
+        <span class="node-card__type">Task</span>
+      </span>
+      <span class="node-card__title">Ship checklist</span>
+      <span class="node-card__meta"><span>3 of 7</span><span class="node-card__tag">Blocked</span></span>
+    </button>
+    <button class="node-card" data-node="type-spec" data-action="open-node" style="left:42%;top:84%;--node-color:#6b5a49">
+      <span class="node-card__top">
+        <span class="node-card__icon"><svg viewBox="0 0 20 20"><path d="M6 3.5h8v13l-4-3-4 3z"></path></svg></span>
+        <span class="node-card__type">Bookmark</span>
+      </span>
+      <span class="node-card__title">Funnel type specimen</span>
+      <span class="node-card__meta"><span>fonts.google</span><span class="node-card__tag">Saved</span></span>
+    </button>
+    <button class="node-card" data-node="team-sync" data-action="open-node" style="left:87%;top:72%;--node-color:#4b4f57">
+      <span class="node-card__top">
+        <span class="node-card__icon"><svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2"></rect><path d="M3 8h14"></path></svg></span>
+        <span class="node-card__type">Shared workspace</span>
+      </span>
+      <span class="node-card__title">Team sync space</span>
+      <span class="node-card__meta"><span>4 people</span><span class="node-card__tag">Shared</span></span>
+    </button>
+    <button class="node-card" data-node="release-notes" data-action="open-node" style="left:14%;top:84%;--node-color:#3f6a92">
+      <span class="node-card__top">
+        <span class="node-card__icon"><svg viewBox="0 0 20 20"><path d="M5 3.5h7l3 3v10H5z"></path><path d="M12 3.5v3h3M7.5 10h5M7.5 13h3"></path></svg></span>
+        <span class="node-card__type">Note</span>
+      </span>
+      <span class="node-card__title">Release notes</span>
+      <span class="node-card__meta"><span> Edited yesterday</span><span class="node-card__tag">Note</span></span>
+    </button></div>
+
+        <!-- Simulated collaborator cursors -->
+        <div class="remote-cursor remote-cursor--maya" style="left:61%;top:32%">
+          <svg viewBox="0 0 18 22" aria-hidden="true"><path d="M2 2l6 16 2.4-6.2L17 9.6z"></path></svg>
+          <span>Maya</span>
+        </div>
+        <div class="remote-cursor remote-cursor--theo" style="left:31%;top:66%">
+          <svg viewBox="0 0 18 22" aria-hidden="true"><path d="M2 2l6 16 2.4-6.2L17 9.6z"></path></svg>
+          <span>Theo</span>
+        </div>
+      </div>
+
+      <div class="canvas-hint">
+        <span class="canvas-hint__key">Drag</span> to pan · <span class="canvas-hint__key">Scroll</span> to zoom · <span class="canvas-hint__key">Click a node</span> to inspect
+      </div>
+      <div class="canvas-minimap" aria-hidden="true">
+        <span class="canvas-minimap__label">Overview</span>
+        <div class="canvas-minimap__box"><span></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Node inspector drawer -->
+  <aside class="inspector" id="inspector" aria-label="Node inspector" aria-hidden="true">
+    <div class="inspector__head">
+      <span class="inspector__type" id="inspectorType">Project</span>
+      <button class="icon-btn" id="closeInspector" aria-label="Close inspector">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"></path></svg>
+      </button>
+    </div>
+    <div class="inspector__body" id="inspectorBody"></div>
+    <div class="inspector__foot">
+      <button class="btn btn--primary inspector__primary" data-action="placeholder">Open full item</button>
+      <button class="icon-btn" data-action="placeholder" aria-label="More actions">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="10" r="1.2"></circle><circle cx="10" cy="10" r="1.2"></circle><circle cx="15" cy="10" r="1.2"></circle></svg>
+      </button>
+    </div>
+  </aside>
+  <div class="inspector-scrim" id="inspectorScrim" hidden=""></div>
+</div>
+
+<!-- Command palette -->
+<div class="palette-backdrop" id="paletteBackdrop" hidden="">
+  <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette__search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"></circle><path d="M13 13l4 4"></path></svg>
+      <input id="paletteInput" type="text" placeholder="Search nodes, commands, people…" aria-label="Search" autocomplete="off">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="palette__tabs" role="tablist" aria-label="Filter results">
+      <button class="palette__tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="palette__tab" data-filter="project" role="tab" aria-selected="false">Projects</button>
+      <button class="palette__tab" data-filter="note" role="tab" aria-selected="false">Notes</button>
+      <button class="palette__tab" data-filter="task" role="tab" aria-selected="false">Tasks</button>
+      <button class="palette__tab" data-filter="bookmark" role="tab" aria-selected="false">Bookmarks</button>
+      <button class="palette__tab" data-filter="command" role="tab" aria-selected="false">Commands</button>
+    </div>
+    <div class="palette__results" id="paletteResults"></div>
+    <div class="palette__foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+      <span><kbd>↵</kbd> open</span>
+      <span><kbd>⌘</kbd><kbd>K</kbd> close</span>
+      <span class="palette__recent">Recent items are shown first</span>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+
+
+</body></html>

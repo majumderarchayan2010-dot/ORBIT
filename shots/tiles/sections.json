@@ -1,0 +1,52 @@
+{
+ "url": "http://127.0.0.1:5300/index.html",
+ "views": {
+  "desktop": {
+   "width": 1440,
+   "height": 900,
+   "navH": 0,
+   "scrollHeight": 900,
+   "screens": 1,
+   "sections": [
+    {
+     "n": 1,
+     "tag": "div",
+     "id": "",
+     "cls": "canvas-toolbar",
+     "top": 64,
+     "h": 106,
+     "hScreens": 0.12,
+     "offGrid": 106,
+     "tiles": [
+      {
+       "file": "desktop-sec-01-a.jpg",
+       "scrollY": 0,
+       "cutTop": 64,
+       "height": 106
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tag": "div",
+     "id": "canvasViewport",
+     "cls": "canvas-viewport",
+     "top": 170,
+     "h": 710,
+     "hScreens": 0.79,
+     "offGrid": 710,
+     "tiles": [
+      {
+       "file": "desktop-sec-02-a.jpg",
+       "scrollY": 0,
+       "cutTop": 170,
+       "height": 710
+      }
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "at": "2026-12-14T15:10:21.365Z"
+}

@@ -1,0 +1,1321 @@
+{
+ "start": "2026-12-14T15:15:27.789Z",
+ "round": 1,
+ "idle": 0,
+ "errors": 0,
+ "status": "fail",
+ "history": [
+  {
+   "at": "2026-12-14T15:16:45.819Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 32,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "software",
+  "category": "spatial knowledge workspace",
+  "primary": "Add node",
+  "rounds": 3,
+  "start": "2026-12-14T15:15:27.789Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "9f41f655fc832136:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "9f41f655fc832136",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "hero-fill",
+    "where": "div#canvasViewport \"PROJECT Orbit launch 12 items Q4 NOTE Br\"",
+    "msg": "the next section shows on the first screen: it starts at 170px on a 900px screen (the hero ends at 170px)",
+    "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-fill"
+    ],
+    "wheres": [
+     "div#canvasViewport \"PROJECT Orbit launch 12 items Q4 NOTE Br\""
+    ]
+   },
+   {
+    "check": "flush",
+    "where": "svg#edgeLayer",
+    "msg": "its first line sits 1px under the top edge of div#canvasViewport, where the ground changes",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "flush"
+    ],
+    "wheres": [
+     "svg#edgeLayer"
+    ]
+   },
+   {
+    "check": "overlap-text",
+    "where": "div#nodeLayer > button.node-card:nth-of-type(5) \"NOTE User research 6 pages Note\"",
+    "msg": "lies over the text \"Theo\" (div.remote-cursor.remote-cursor--theo > span)",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "overlap-text"
+    ],
+    "wheres": [
+     "div#nodeLayer > button.node-card:nth-of-type(5) \"NOTE User research 6 pages Note\""
+    ]
+   },
+   {
+    "check": "card-visual",
+    "where": "div#nodeLayer \"PROJECT Orbit launch 12 items Q4 NOTE Br\"",
+    "msg": "12 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+    "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "card-visual"
+    ],
+    "wheres": [
+     "div#nodeLayer \"PROJECT Orbit launch 12 items Q4 NOTE Br\""
+    ]
+   },
+   {
+    "check": "cta",
+    "where": "div#canvasViewport \"PROJECT Orbit launch 12 items Q4 NOTE Br\"",
+    "msg": "the last section before the footer ends with no button",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "cta"
+    ],
+    "wheres": [
+     "div#canvasViewport \"PROJECT Orbit launch 12 items Q4 NOTE Br\""
+    ]
+   },
+   {
+    "check": "copy-headline",
+    "where": "main#canvas > div.canvas-toolbar > div.canvas-title > h1 \"Your personal digital universe\"",
+    "msg": "\"Your personal digital universe\" does not name what is sold (spatial knowledge workspace, spatial, knowledge, workspace, from flags)",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headline"
+    ],
+    "wheres": [
+     "main#canvas > div.canvas-toolbar > div.canvas-title > h1 \"Your personal digital universe\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "header.topbar > div.topbar__left > a.brand > span.brand__mark",
+    "msg": "left edge at 68px, 16px off a common edge of its section at 52px (5 elements, like span.nav-item__text)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "header.topbar > div.topbar__left > a.brand > span.brand__mark"
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "aside#sidebar > div.sidebar__inner > div.sidebar__filter > div.sidebar__search \"/\"",
+    "msg": "left edge at 14px, 10px off a common edge of its section at 24px (6 elements, like p.nav-tree__label)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "aside#sidebar > div.sidebar__inner > div.sidebar__filter > div.sidebar__search \"/\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "aside#sidebar > div.sidebar__inner > nav.nav-tree > button.nav-item:nth-of-type(1) \"All nodes 24\"",
+    "msg": "left edge at 14px, 10px off a common edge of its section at 24px (6 elements, like p.nav-tree__label)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "aside#sidebar > div.sidebar__inner > nav.nav-tree > button.nav-item:nth-of-type(1) \"All nodes 24\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "aside#sidebar > div.sidebar__inner > div.sidebar__filter > label \"Quick filter nodes\"",
+    "msg": "left edge at 16px, 8px off a common edge of its section at 24px (6 elements, like p.nav-tree__label)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "aside#sidebar > div.sidebar__inner > div.sidebar__filter > label \"Quick filter nodes\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "div.sidebar__inner > div.sidebar__foot > button.nav-item.nav-item--muted > span.nav-item__text \"Settings\"",
+    "msg": "left edge at 62px, 10px off a common edge of its section at 52px (5 elements, like span.nav-item__text)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "div.sidebar__inner > div.sidebar__foot > button.nav-item.nav-item--muted > span.nav-item__text \"Settings\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "input#quickFilter",
+    "msg": "Tab stop 6, input \"\": it shows no change when focused",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "input#quickFilter"
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "main#canvas > div.canvas-toolbar \"Personal Universe Your personal digital \"",
+    "msg": "the hero ends at 170px on a 900px screen, 730px above the fold: it ends at the fold, 1px either way (SR-1)",
+    "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "main#canvas > div.canvas-toolbar \"Personal Universe Your personal digital \""
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "div#canvasViewport \"Project Orbit launch 12 itemsQ4 Note Bra\"",
+    "msg": "730px of the next section shows on the first screen (from 170px on a 900px screen): nothing below the hero shows at load (SR-1)",
+    "fix": "end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "div#canvasViewport \"Project Orbit launch 12 itemsQ4 Note Bra\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "div#canvasViewport \"Project Orbit launch 12 itemsQ4 Note Bra\"",
+    "msg": "the section is 710px tall (0.8 screens), 190px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "div#canvasViewport \"Project Orbit launch 12 itemsQ4 Note Bra\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "main#canvas > div.canvas-toolbar \"Personal Universe Your personal digital \"",
+    "msg": "the section starts at 64px, 64px below the screen grid (0 x 900px): sections start on whole screens (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "main#canvas > div.canvas-toolbar \"Personal Universe Your personal digital \""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "main#canvas > div.canvas-toolbar > div.canvas-title > h1 \"Your personal digital universe\"",
+    "msg": "the screen at scroll 0px (stride 0) shows 106px of section 1 and the heading of section 1 whole and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "main#canvas > div.canvas-toolbar > div.canvas-title > h1 \"Your personal digital universe\"",
+     "main#canvas > div.canvas-toolbar \"Personal Universe Your personal digital \""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "div#canvasViewport \"Project Orbit launch 12 itemsQ4 Note Bra\"",
+    "msg": "a <div> sits directly in <main>: every part of <main> is a <section> (SR-4)",
+    "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "div#canvasViewport \"Project Orbit launch 12 itemsQ4 Note Bra\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#app > header.topbar \"ORBIT P Personal UniversePrivate workspa\"",
+    "msg": "the nav's content runs 20px from the left and 20px from the right (read from its outermost blocks: no .wrap): the page's container starts at 293px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#app > header.topbar \"ORBIT P Personal UniversePrivate workspa\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#canvas > div.canvas-toolbar \"Personal Universe Your personal digital \"",
+    "msg": "the content of section 1 runs 300px from the left and 28px from the right (read from its outermost blocks: no .wrap): the page's container starts at 293px; 300 and 28px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (and 1 more like it: \"Project Orbit launch 12 \") (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#canvas > div.canvas-toolbar \"Personal Universe Your personal digital \""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "a.skip-link \"Skip to canvas\"",
+    "msg": "a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "a.skip-link \"Skip to canvas\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#app \"ORBIT P Personal UniversePrivate workspa\"",
+    "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 5 more like it: \"Personal Universe Your p\", \"Project Orbit launch 12 \", \"Project Orbit launch 12 \") (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#app \"ORBIT P Personal UniversePrivate workspa\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "button#sidebarToggle \"Collapse sidebar\"",
+    "msg": "\"Collapse sidebar\" runs 20-56px, outside the container lines of the nav at 293-1419px: full width is for background layers and grounds only (SR-6)",
+    "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "button#sidebarToggle \"Collapse sidebar\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#app > header.topbar > div.topbar__left > a.brand \"ORBIT\"",
+    "msg": "\"ORBIT\" runs 68-158px, outside the container lines of the nav at 293-1419px: full width is for background layers and grounds only (and 7 more like it: header.topbar > div.topbar__left > a.brand > span.brand__mark, div.topbar__left > a.brand > span.brand__mark > span, \"ORBIT\") (SR-6)",
+    "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#app > header.topbar > div.topbar__left > a.brand \"ORBIT\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#canvasWorld > div.remote-cursor.remote-cursor--maya > span \"Maya\"",
+    "msg": "1 text block starts on a left line at x 1018, 725px from the container's left: text starts on the container's left, or on one split line (x 772, 868, 964) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#canvasWorld > div.remote-cursor.remote-cursor--maya > span \"Maya\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#canvasViewport > div.canvas-hint \"Drag to pan · Scroll to zoom · Click a n\"",
+    "msg": "1 text block starts on a left line at x 321, 28px from the container's left: text starts on the container's left, or on one split line (x 772, 868, 964) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#canvasViewport > div.canvas-hint \"Drag to pan · Scroll to zoom · Click a n\""
+    ]
+   },
+   {
+    "check": "button-styles",
+    "where": "(one screen)",
+    "msg": "3 button styles on one screen: soft, fill #ffffff, outline #dfe2e6 (\"NOTE Brand notes Edited 2h ago Note\"); pill, fill #d9dbde (\"Add node\"); soft, fill #ffffff, outline #1f2de6 (\"PROJECT Orbit launch 12 items Q4\"); the odd one out: \"PROJECT Orbit launch 12 items Q4\"",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "button-styles"
+    ],
+    "wheres": [
+     "(one screen)"
+    ]
+   },
+   {
+    "check": "button-styles",
+    "where": "(the page)",
+    "msg": "3 button styles on the page: pill, fill #d9dbde x1 (\"Add node\"); soft, fill #ffffff, outline #1f2de6 x1 (\"PROJECT Orbit launch 12 items Q4\"); soft, fill #ffffff, outline #dfe2e6 x4 (\"NOTE Brand notes Edited 2h ago Note\")",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "button-styles"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "menu-toggle",
+    "where": "button#sidebarToggle \"Collapse sidebar\"",
+    "msg": "the menu button keeps aria-expanded=\"true\" after a click: its state never changes (system.js flips it on .nav__toggle)",
+    "fix": "use the starter's button: <button class=\"nav__toggle\" type=\"button\" aria-expanded=\"false\" aria-label=\"Menu\">; system.js flips it",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "menu-toggle"
+    ],
+    "wheres": [
+     "button#sidebarToggle \"Collapse sidebar\""
+    ]
+   },
+   {
+    "check": "off-viewport",
+    "where": "div#app > aside#sidebar \"Quick filter nodes / Spaces All nodes 24\"",
+    "msg": "at 320px wide it runs 286px past the screen's left edge (cut there: the page clips what runs past it)",
+    "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-viewport"
+    ],
+    "wheres": [
+     "div#app > aside#sidebar \"Quick filter nodes / Spaces All nodes 24\""
+    ]
+   },
+   {
+    "check": "container",
+    "where": "page",
+    "msg": "no .wrap",
+    "fix": "put the content in one .wrap",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "container"
+    ],
+    "wheres": [
+     "page"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "flush",
+    "where": "button#addNodeBtn \"Add node\"",
+    "msg": "its button sits 14px above the lower edge of div.canvas-toolbar, where the ground changes to div#canvasViewport",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "button#searchTrigger \"Search anything… ⌘ K\"",
+    "msg": "\"Search anything… ⌘ K\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"All nodes 24\")",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Add node\" does not read word for word the same in the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "centre-axis",
+    "where": "span#zoomLevel \"100%\"",
+    "msg": "centred text 16px left of the middle of its column (1200px against 1216px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-family",
+    "where": "div#app > header.topbar",
+    "msg": "the nav's links and actions use 2 type families (Funnel Display, Funnel Sans)",
+    "fix": "keep one nav on every screen: the same bar, fill, links and type",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "button#shareBtn \"Share Workspace\"",
+    "msg": "its label sits 18px off-centre (17px of room at the left, 35px at the right)",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stranded-action",
+    "where": "button#addNodeBtn \"Add node\"",
+    "msg": "stands 654px across from the nearest text of its block (\"Your personal digital universe\")",
+    "fix": "put the button under or beside the text it belongs to",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "button#addNodeBtn \"Add node\"",
+    "msg": "the button \"Add node\" (#d9dbde) stands only 1.22:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks an icon: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "flush",
+    "where": "div#nodeLayer > button.node-card.node-card--hub \"PROJECT Orbit launch 12 items Q4\"",
+    "msg": "its first line sits 15px under the top edge of div#canvasViewport, where the ground changes",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "button#sidebarToggle",
+    "msg": "a 36x36px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div#app > header.topbar > div.topbar__left > a.brand \"ORBIT\"",
+    "msg": "a 90x29px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "button#searchTrigger \"Search anything… ⌘ K\"",
+    "msg": "a 174x38px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "input#quickFilter",
+    "msg": "a 140x22px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "aside#sidebar > div.sidebar__inner > nav.nav-tree > button.nav-item:nth-of-type(1) \"All nodes 24\"",
+    "msg": "a 212x38px tap target (and 5 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "aside#sidebar > div.sidebar__inner > div.sidebar__section > button.recent-item:nth-of-type(1) \"Orbit launch\"",
+    "msg": "a 212x32px tap target (and 2 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "aside#sidebar > div.sidebar__inner > div.sidebar__foot > button.nav-item.nav-item--muted \"Settings\"",
+    "msg": "a 192x38px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "button#zoomOut \"−\"",
+    "msg": "a 32x32px tap target (and 2 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div#nodeLayer > button.node-card:nth-of-type(6) > span.node-card__meta > span:nth-of-type(1) \"linear.app\"",
+    "msg": "sits across the edge of a panel behind it",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-styles",
+    "where": "button#addNodeBtn \"Add node\"",
+    "msg": "on the phone 9 buttons run the full width of their column, but  \"Add node\" is 114px of 358px: one action in two sizes",
+    "fix": "give every button the same width rule on the phone: all full width, or all at their own width",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stranded-action",
+    "where": "div#nodeLayer > button.node-card:nth-of-type(2) \"NOTE Brand notes Edited 2h ago Note\"",
+    "msg": "stands 245px down from the nearest text of its block (\"12 nodes · all types\") (and 3 more like it: \"TASK QA pass Due Fri In \", \"PROJECT Design system 8 \", \"NOTE User research 6 pag\")",
+    "fix": "put the button under or beside the text it belongs to",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-stat-strip",
+    "msg": "stat strip x1",
+    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x1: \"24 / 4 / 8 / 7 / 9 / ...\"",
+    "exact": false
+   },
+   {
+    "check": "copy-cast",
+    "msg": "default-cast names: Maya",
+    "fix": "person names come only from the brief; a mock's names fit its locale and are not the names every model picks (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x1: \"Maya\"",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 59,
+   "layout": 14
+  }
+ },
+ "open": [
+  {
+   "check": "hero-fill",
+   "where": "div#canvasViewport \"PROJECT Orbit launch 12 items Q4 NOTE Br\"",
+   "msg": "the next section shows on the first screen: it starts at 170px on a 900px screen (the hero ends at 170px)",
+   "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-fill"
+   ],
+   "wheres": [
+    "div#canvasViewport \"PROJECT Orbit launch 12 items Q4 NOTE Br\""
+   ]
+  },
+  {
+   "check": "flush",
+   "where": "svg#edgeLayer",
+   "msg": "its first line sits 1px under the top edge of div#canvasViewport, where the ground changes",
+   "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "flush"
+   ],
+   "wheres": [
+    "svg#edgeLayer"
+   ]
+  },
+  {
+   "check": "overlap-text",
+   "where": "div#nodeLayer > button.node-card:nth-of-type(5) \"NOTE User research 6 pages Note\"",
+   "msg": "lies over the text \"Theo\" (div.remote-cursor.remote-cursor--theo > span)",
+   "fix": "move the box off the text (or the text off the box)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "overlap-text"
+   ],
+   "wheres": [
+    "div#nodeLayer > button.node-card:nth-of-type(5) \"NOTE User research 6 pages Note\""
+   ]
+  },
+  {
+   "check": "card-visual",
+   "where": "div#nodeLayer \"PROJECT Orbit launch 12 items Q4 NOTE Br\"",
+   "msg": "12 cards hold only text: no picture, icon, UI fragment or effect in any of them",
+   "fix": "give the cards a visual: an inset panel with a UI fragment, a photograph or real icons",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "card-visual"
+   ],
+   "wheres": [
+    "div#nodeLayer \"PROJECT Orbit launch 12 items Q4 NOTE Br\""
+   ]
+  },
+  {
+   "check": "cta",
+   "where": "div#canvasViewport \"PROJECT Orbit launch 12 items Q4 NOTE Br\"",
+   "msg": "the last section before the footer ends with no button",
+   "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "cta"
+   ],
+   "wheres": [
+    "div#canvasViewport \"PROJECT Orbit launch 12 items Q4 NOTE Br\""
+   ]
+  },
+  {
+   "check": "copy-headline",
+   "where": "main#canvas > div.canvas-toolbar > div.canvas-title > h1 \"Your personal digital universe\"",
+   "msg": "\"Your personal digital universe\" does not name what is sold (spatial knowledge workspace, spatial, knowledge, workspace, from flags)",
+   "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headline"
+   ],
+   "wheres": [
+    "main#canvas > div.canvas-toolbar > div.canvas-title > h1 \"Your personal digital universe\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "header.topbar > div.topbar__left > a.brand > span.brand__mark",
+   "msg": "left edge at 68px, 16px off a common edge of its section at 52px (5 elements, like span.nav-item__text)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "header.topbar > div.topbar__left > a.brand > span.brand__mark"
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "aside#sidebar > div.sidebar__inner > div.sidebar__filter > div.sidebar__search \"/\"",
+   "msg": "left edge at 14px, 10px off a common edge of its section at 24px (6 elements, like p.nav-tree__label)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "aside#sidebar > div.sidebar__inner > div.sidebar__filter > div.sidebar__search \"/\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "aside#sidebar > div.sidebar__inner > nav.nav-tree > button.nav-item:nth-of-type(1) \"All nodes 24\"",
+   "msg": "left edge at 14px, 10px off a common edge of its section at 24px (6 elements, like p.nav-tree__label)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "aside#sidebar > div.sidebar__inner > nav.nav-tree > button.nav-item:nth-of-type(1) \"All nodes 24\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "aside#sidebar > div.sidebar__inner > div.sidebar__filter > label \"Quick filter nodes\"",
+   "msg": "left edge at 16px, 8px off a common edge of its section at 24px (6 elements, like p.nav-tree__label)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "aside#sidebar > div.sidebar__inner > div.sidebar__filter > label \"Quick filter nodes\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "div.sidebar__inner > div.sidebar__foot > button.nav-item.nav-item--muted > span.nav-item__text \"Settings\"",
+   "msg": "left edge at 62px, 10px off a common edge of its section at 52px (5 elements, like span.nav-item__text)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "div.sidebar__inner > div.sidebar__foot > button.nav-item.nav-item--muted > span.nav-item__text \"Settings\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "input#quickFilter",
+   "msg": "Tab stop 6, input \"\": it shows no change when focused",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "input#quickFilter"
+   ]
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "main#canvas > div.canvas-toolbar \"Personal Universe Your personal digital \"",
+   "msg": "the hero ends at 170px on a 900px screen, 730px above the fold: it ends at the fold, 1px either way (SR-1)",
+   "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "main#canvas > div.canvas-toolbar \"Personal Universe Your personal digital \""
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "div#canvasViewport \"Project Orbit launch 12 itemsQ4 Note Bra\"",
+   "msg": "730px of the next section shows on the first screen (from 170px on a 900px screen): nothing below the hero shows at load (SR-1)",
+   "fix": "end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "div#canvasViewport \"Project Orbit launch 12 itemsQ4 Note Bra\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "div#canvasViewport \"Project Orbit launch 12 itemsQ4 Note Bra\"",
+   "msg": "the section is 710px tall (0.8 screens), 190px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "div#canvasViewport \"Project Orbit launch 12 itemsQ4 Note Bra\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "main#canvas > div.canvas-toolbar \"Personal Universe Your personal digital \"",
+   "msg": "the section starts at 64px, 64px below the screen grid (0 x 900px): sections start on whole screens (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "main#canvas > div.canvas-toolbar \"Personal Universe Your personal digital \""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "main#canvas > div.canvas-toolbar > div.canvas-title > h1 \"Your personal digital universe\"",
+   "msg": "the screen at scroll 0px (stride 0) shows 106px of section 1 and the heading of section 1 whole and the content of 2 sections, over 24px each beside section 2: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "main#canvas > div.canvas-toolbar > div.canvas-title > h1 \"Your personal digital universe\"",
+    "main#canvas > div.canvas-toolbar \"Personal Universe Your personal digital \""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "div#canvasViewport \"Project Orbit launch 12 itemsQ4 Note Bra\"",
+   "msg": "a <div> sits directly in <main>: every part of <main> is a <section> (SR-4)",
+   "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "div#canvasViewport \"Project Orbit launch 12 itemsQ4 Note Bra\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#app > header.topbar \"ORBIT P Personal UniversePrivate workspa\"",
+   "msg": "the nav's content runs 20px from the left and 20px from the right (read from its outermost blocks: no .wrap): the page's container starts at 293px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#app > header.topbar \"ORBIT P Personal UniversePrivate workspa\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#canvas > div.canvas-toolbar \"Personal Universe Your personal digital \"",
+   "msg": "the content of section 1 runs 300px from the left and 28px from the right (read from its outermost blocks: no .wrap): the page's container starts at 293px; 300 and 28px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (and 1 more like it: \"Project Orbit launch 12 \") (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#canvas > div.canvas-toolbar \"Personal Universe Your personal digital \""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "a.skip-link \"Skip to canvas\"",
+   "msg": "a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "a.skip-link \"Skip to canvas\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#app \"ORBIT P Personal UniversePrivate workspa\"",
+   "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 5 more like it: \"Personal Universe Your p\", \"Project Orbit launch 12 \", \"Project Orbit launch 12 \") (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#app \"ORBIT P Personal UniversePrivate workspa\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "button#sidebarToggle \"Collapse sidebar\"",
+   "msg": "\"Collapse sidebar\" runs 20-56px, outside the container lines of the nav at 293-1419px: full width is for background layers and grounds only (SR-6)",
+   "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "button#sidebarToggle \"Collapse sidebar\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#app > header.topbar > div.topbar__left > a.brand \"ORBIT\"",
+   "msg": "\"ORBIT\" runs 68-158px, outside the container lines of the nav at 293-1419px: full width is for background layers and grounds only (and 7 more like it: header.topbar > div.topbar__left > a.brand > span.brand__mark, div.topbar__left > a.brand > span.brand__mark > span, \"ORBIT\") (SR-6)",
+   "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#app > header.topbar > div.topbar__left > a.brand \"ORBIT\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#canvasWorld > div.remote-cursor.remote-cursor--maya > span \"Maya\"",
+   "msg": "1 text block starts on a left line at x 1018, 725px from the container's left: text starts on the container's left, or on one split line (x 772, 868, 964) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#canvasWorld > div.remote-cursor.remote-cursor--maya > span \"Maya\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#canvasViewport > div.canvas-hint \"Drag to pan · Scroll to zoom · Click a n\"",
+   "msg": "1 text block starts on a left line at x 321, 28px from the container's left: text starts on the container's left, or on one split line (x 772, 868, 964) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#canvasViewport > div.canvas-hint \"Drag to pan · Scroll to zoom · Click a n\""
+   ]
+  },
+  {
+   "check": "button-styles",
+   "where": "(one screen)",
+   "msg": "3 button styles on one screen: soft, fill #ffffff, outline #dfe2e6 (\"NOTE Brand notes Edited 2h ago Note\"); pill, fill #d9dbde (\"Add node\"); soft, fill #ffffff, outline #1f2de6 (\"PROJECT Orbit launch 12 items Q4\"); the odd one out: \"PROJECT Orbit launch 12 items Q4\"",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "button-styles"
+   ],
+   "wheres": [
+    "(one screen)"
+   ]
+  },
+  {
+   "check": "button-styles",
+   "where": "(the page)",
+   "msg": "3 button styles on the page: pill, fill #d9dbde x1 (\"Add node\"); soft, fill #ffffff, outline #1f2de6 x1 (\"PROJECT Orbit launch 12 items Q4\"); soft, fill #ffffff, outline #dfe2e6 x4 (\"NOTE Brand notes Edited 2h ago Note\")",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "button-styles"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "menu-toggle",
+   "where": "button#sidebarToggle \"Collapse sidebar\"",
+   "msg": "the menu button keeps aria-expanded=\"true\" after a click: its state never changes (system.js flips it on .nav__toggle)",
+   "fix": "use the starter's button: <button class=\"nav__toggle\" type=\"button\" aria-expanded=\"false\" aria-label=\"Menu\">; system.js flips it",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "menu-toggle"
+   ],
+   "wheres": [
+    "button#sidebarToggle \"Collapse sidebar\""
+   ]
+  },
+  {
+   "check": "off-viewport",
+   "where": "div#app > aside#sidebar \"Quick filter nodes / Spaces All nodes 24\"",
+   "msg": "at 320px wide it runs 286px past the screen's left edge (cut there: the page clips what runs past it)",
+   "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-viewport"
+   ],
+   "wheres": [
+    "div#app > aside#sidebar \"Quick filter nodes / Spaces All nodes 24\""
+   ]
+  },
+  {
+   "check": "container",
+   "where": "page",
+   "msg": "no .wrap",
+   "fix": "put the content in one .wrap",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "container"
+   ],
+   "wheres": [
+    "page"
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 23,
+ "at": "2026-12-14T15:16:45.821Z"
+}
