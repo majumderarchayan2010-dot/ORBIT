@@ -1,0 +1,11 @@
+{
+ "page": "landing.html",
+ "url": null,
+ "root": null,
+ "kind": "software",
+ "category": "spatial workspace",
+ "primary": "Open your universe",
+ "rounds": 3,
+ "start": "2026-12-14T15:15:27.789Z",
+ "by": "gate.mjs --start"
+}

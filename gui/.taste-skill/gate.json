@@ -1,0 +1,1240 @@
+{
+ "start": "2026-12-14T15:15:27.789Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-14T15:16:45.819Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 32,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T14:04:30.610Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 28,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T14:13:21.326Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 28,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "landing.html",
+  "url": null,
+  "root": null,
+  "kind": "software",
+  "category": "spatial workspace",
+  "primary": "Open your universe",
+  "rounds": 3,
+  "start": "2026-12-14T15:15:27.789Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "33ab8ae203dfd05f:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "33ab8ae203dfd05f",
+ "page": "landing.html",
+ "found": {
+  "fails": [
+   {
+    "check": "assets",
+    "where": "(the page)",
+    "msg": "the stylesheet assets/ui/window/fragment.css did not load (404): everything here was measured without it",
+    "fix": "fix the path, or remove the reference",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "assets"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "flush",
+    "where": "div.wrap > div.grid > div.span-7 > div.frame.frame--soft",
+    "msg": "its last line sits -52px above the lower edge of section#product, where the ground changes to section#features",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "flush"
+    ],
+    "wheres": [
+     "div.wrap > div.grid > div.span-7 > div.frame.frame--soft"
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#proof \"Work is connected. Your workspace should\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#proof \"Work is connected. Your workspace should\""
+    ]
+   },
+   {
+    "check": "copy-headline",
+    "where": "h1#hero-h \"Your work, in orbit.\"",
+    "msg": "\"Your work, in orbit.\" does not name what is sold (spatial workspace, spatial, workspace, from flags)",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headline"
+    ],
+    "wheres": [
+     "h1#hero-h \"Your work, in orbit.\""
+    ]
+   },
+   {
+    "check": "copy-fact",
+    "where": "h1#hero-h \"Your work, in orbit.\"",
+    "msg": "the first screen holds no number, price, date, place, platform or genre",
+    "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-fact"
+    ],
+    "wheres": [
+     "h1#hero-h \"Your work, in orbit.\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.grid > div.span-5 > div:nth-of-type(1) > h3 \"Every item is a node.\"",
+    "msg": "\"Every item is a node.\" names no product, part, place or section (9 headings like it; at most one brand line per page) (and 8 more like it: \"Everything you need. Not\", \"See the whole picture\", \"One place for every kind\", \"Find anything in a keyst\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "div.grid > div.span-5 > div:nth-of-type(1) > h3 \"Every item is a node.\""
+    ]
+   },
+   {
+    "check": "heading-scale",
+    "where": "div.grid > div.span-5 > div:nth-of-type(1) > h3 \"Every item is a node.\"",
+    "msg": "h3 headings in 2 sizes, 18px (\"See the whole picture\") to 28px (x1.56)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "heading-scale"
+    ],
+    "wheres": [
+     "div.grid > div.span-5 > div:nth-of-type(1) > h3 \"Every item is a node.\""
+    ]
+   },
+   {
+    "check": "heading-scale",
+    "where": "div.wrap > div.grid.proof-band > div.span-3.proof-stat:nth-of-type(1) > strong \"4\"",
+    "msg": "the figure \"4\" is set at 72px, larger than the h1 (70.6px) (and 1 more like it: \"2D/3D\")",
+    "fix": "set figures below the h1: a stat reads as data, not as the headline",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "heading-scale"
+    ],
+    "wheres": [
+     "div.wrap > div.grid.proof-band > div.span-3.proof-stat:nth-of-type(1) > strong \"4\""
+    ]
+   },
+   {
+    "check": "contrast",
+    "where": "div.ui-body > div.ui-list > label.ui-check:nth-of-type(3) > span.ui-check__label \"QA pass\"",
+    "msg": "body text over a effect reads at 1.1:1 at its worst tenth (needs 4.5:1) (and 2 more like it: \"Fri\", \"Publish release notes\")",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "contrast"
+    ],
+    "wheres": [
+     "div.ui-body > div.ui-list > label.ui-check:nth-of-type(3) > span.ui-check__label \"QA pass\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.grid > div.span-5 > div:nth-of-type(1) > p:nth-of-type(2) \"A project, a note, a task, a saved link.\"",
+    "msg": "body text in #5d6470 on #eef0f3 reads 5.22:1 (needs 7:1); 3 like it, like \"Open a node to see its\", \"Built for connected id\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "div.grid > div.span-5 > div:nth-of-type(1) > p:nth-of-type(2) \"A project, a note, a task, a saved link.\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#product / section#features",
+    "msg": "70px between these sections, -62% against the median 186px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#product / section#features"
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.hero-text > div.hero__c:nth-of-type(1) > div.btn-row > a.btn.btn--primary:nth-of-type(1) \"Open your universe\"",
+    "msg": "Tab stop 8, a \"Open your universe\": its focus change is faint: 2.4:1 against the ground, 3:1 needed",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.hero-text > div.hero__c:nth-of-type(1) > div.btn-row > a.btn.btn--primary:nth-of-type(1) \"Open your universe\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.hero-text > div.hero__c:nth-of-type(1) > div.btn-row > a.btn.btn--secondary:nth-of-type(2) \"See how it works\"",
+    "msg": "Tab stop 9, a \"See how it works\": its focus change is faint: 2.4:1 against the ground, 3:1 needed",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.hero-text > div.hero__c:nth-of-type(1) > div.btn-row > a.btn.btn--secondary:nth-of-type(2) \"See how it works\""
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "gl-fallback",
+    "where": "main#top > section.hero.hero--centred > div.hero-aurora.aurora-bg--fallback \"Your work, in orbit.\"",
+    "msg": "with its shader rejected (as a strict GPU rejects a reserved word) the WebGL picture shows only the ground its stylesheet gives it (the same pixels with the canvas taken away): it needs a still fallback picture, not a bare gradient",
+    "fix": "give the WebGL piece a still fallback (a picture or a CSS ground) that shows when its shader fails to compile or link",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "gl-fallback"
+    ],
+    "wheres": [
+     "main#top > section.hero.hero--centred > div.hero-aurora.aurora-bg--fallback \"Your work, in orbit.\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#product \"The canvas A workspace that shows the sh\"",
+    "msg": "the section's content does not fit it: its content is 52px taller than the section (scrollHeight 952, clientHeight 900); its lowest content ends 903px below its top, past 828px (the section less 72px of bottom padding); 5 parts lie outside the section's box (SR-2)",
+    "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#product \"The canvas A workspace that shows the sh\"",
+     "section#product > div.wrap > div.grid \"Made for real work Every item is a node.\"",
+     "section#product > div.wrap > div.grid > div.span-7"
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "section#proof > div.wrap > div:nth-of-type(3) \"Projects. Notes. Tasks. Bookmarks. One c\"",
+    "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+    "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "section#proof > div.wrap > div:nth-of-type(3) \"Projects. Notes. Tasks. Bookmarks. One c\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "div.wrap > div.hero-text > div.hero__window > div.window-chrome \"Personal Universe 12 nodes live\"",
+    "msg": "a band: a box 89% of the section wide on a ground of its own that holds only text: the section's own ground is the band (SR-4)",
+    "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "div.wrap > div.hero-text > div.hero__window > div.window-chrome \"Personal Universe 12 nodes live\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#top > section.hero.hero--centred > div.hero-aurora",
+    "msg": "a child of section 1 beside its .wrap is no valid background layer: not img, picture, video or canvas (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#top > section.hero.hero--centred > div.hero-aurora"
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.grid > div.span-7 > div.connect-visual > div.connect-label \"Orbit launch 6 connections\"",
+    "msg": "1 text block starts on a left line at x 661, 581px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.grid > div.span-7 > div.connect-visual > div.connect-label \"Orbit launch 6 connections\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.hero-text > div.hero__window > div.window-chrome > span.window-title \"Personal Universe\"",
+    "msg": "1 text block starts on a left line at x 150, 70px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.hero-text > div.hero__window > div.window-chrome > span.window-title \"Personal Universe\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "section#proof > div.wrap > div.grid.proof-band \"4 node types in one canvas 2D/3D ways to\"",
+    "msg": "a row of 3 items: its last item ends at 1034px, the container's right line at 1360px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "section#proof > div.wrap > div.grid.proof-band \"4 node types in one canvas 2D/3D ways to\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "section#product > div.wrap > div.grid \"Made for real work Every item is a node.\"",
+    "msg": "the two columns of the split start 122px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)",
+    "fix": "top-align both columns of the split (align-items: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#product > div.wrap > div.grid \"Made for real work Every item is a node.\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "section#connections > div.wrap > div.grid \"Linked by you Connect any node to any ot\"",
+    "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 623, the first split's at 841 (SR-8)",
+    "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#connections > div.wrap > div.grid \"Linked by you Connect any node to any ot\""
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "header.nav.nav--centre \"Skip to content ORBIT Open the canvas\"",
+    "msg": "at the top of the page the fixed bar covers the picture \"\": nothing scrolls it out from under the bar",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "header.nav.nav--centre \"Skip to content ORBIT Open the canvas\""
+    ]
+   },
+   {
+    "check": "tap-size",
+    "where": "div.span-3.start-7 > ul > li:nth-of-type(1) > a \"The canvas\"",
+    "msg": "a 80x20px tap target (and 3 more like it on this screen): 5px from the next one (\"How it works\"), so a thumb lands on the wrong one",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "tap-size"
+    ],
+    "wheres": [
+     "div.span-3.start-7 > ul > li:nth-of-type(1) > a \"The canvas\""
+    ]
+   },
+   {
+    "check": "same-action",
+    "where": "div.hero-text > div.hero__c > div.btn-row > a.btn.btn--primary \"Open your universe\"",
+    "msg": "\"Open your universe\" appears 3 times in different looks: pill, fill #1f2de6 and pill, fill #eef0f3",
+    "fix": "draw one action the same way everywhere (only the nav copy may be one size smaller)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "same-action"
+    ],
+    "wheres": [
+     "div.hero-text > div.hero__c > div.btn-row > a.btn.btn--primary \"Open your universe\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "#features section.section \"How it works Everything you need\"",
+    "msg": "1741px, 2.06 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "#features section.section \"How it works Everything you need\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "no-visual",
+    "where": "section#product \"A workspace that shows the shape of your\"",
+    "msg": "pictures, effects and mocks cover 24% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "div.hero-text > div.hero__c > div.btn-row > a.btn.btn--primary \"Open your universe\"",
+    "msg": "2 labels for one target /index.html: \"Open your universe\", \"Open the canvas\"",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.ui-body > div.ui-list > label.ui-check:nth-of-type(1) > span.ui-check__label \"Lock scope for v1\"",
+    "msg": "3 lines of text in drawn mocks read under 4.5:1 (2 colour pairs), the worst \"Lock scope for v1\" in #0b0c0e on #0b0c0e at 1:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--centred / section#product",
+    "msg": "186px between these sections, -33% against the median 279px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#features / section#connections",
+    "msg": "176px between these sections, -37% against the median 279px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#connections / section#proof",
+    "msg": "392px between these sections, +41% against the median 279px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#proof / footer#contact",
+    "msg": "371px between these sections, +33% against the median 279px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link \"Product\"",
+    "msg": "\"Product\" opens a section headed \"A workspace that shows the shape of your work.\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link \"How it works\"",
+    "msg": "\"How it works\" opens a section headed \"Everything you need. Nothing that gets in the way.\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link \"Connections\"",
+    "msg": "\"Connections\" opens a section headed \"The link is the point.\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(4) > a.nav__link \"Why spatial\"",
+    "msg": "\"Why spatial\" opens a section headed \"Work is connected. Your workspace should be too.\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "section#proof > div.wrap > div:nth-of-type(3) > a.btn.btn--primary \"Open your universe\"",
+    "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right)",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stranded-action",
+    "where": "section#proof > div.wrap > div:nth-of-type(3) > a.btn.btn--primary \"Open your universe\"",
+    "msg": "stands 776px across from the nearest text of its block (\"Projects. Notes. Tasks. Bookma\")",
+    "fix": "put the button under or beside the text it belongs to",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav.nav--centre",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div.grid > div.span-5 > div:nth-of-type(2) > a.btn.btn--secondary \"Open the canvas\"",
+    "msg": "the button \"Open the canvas\" (#d9dbde) stands only 1.22:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-empty",
+    "where": "main#top > section.hero.hero--centred > div.hero-aurora > canvas.aurora-canvas \"canvas\"",
+    "msg": "the canvas is only a smooth gradient at 1440px: 122 colours but almost no detail (0% of its pixels differ from the next one), a ground with nothing on it where the visual should be",
+    "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-empty",
+    "where": "div.ui-list > label.ui-check:nth-of-type(2) > span.ui-check__box > svg \"drawing (svg)\"",
+    "msg": "the drawing (svg) is nearly empty at 1440px: 4 colours in its 286x286px, 77% one colour (a thin line drawing or a logo can be this plain: look at it)",
+    "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#proof \"Work is connected. Your workspace should\"",
+    "msg": "41% of the section is empty: 144px under its last (div:nth-of-type(3)), 21% beside content that covers under half the container, in its 720px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-order",
+    "where": "div.closing__links:nth-of-type(2) > div.grid:nth-of-type(1) > div.span-3.start-7:nth-of-type(2) > h4 \"Product\"",
+    "msg": "\"Product\" is an h4 after an h2: a level is skipped (in the header or footer)",
+    "fix": "step down one level at a time (h1, h2, h3): change the tag, not the look; a footer's column heads are h3",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks an icon: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#product / section#features",
+    "msg": "119px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "h1#hero-h \"Your work, in orbit.\"",
+    "msg": "sits across the edge of a panel behind it (and 1 more like it: \"in orbit.\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-styles",
+    "where": "div.grid > div.span-5 > div:nth-of-type(2) > a.btn.btn--secondary \"Open the canvas\"",
+    "msg": "on the phone 3 buttons run the full width of their column, but 2 keep their own width, like \"Open the canvas\" is 170px of 342px: one action in two sizes",
+    "fix": "give every button the same width rule on the phone: all full width, or all at their own width",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#features \"Everything you need. Nothing that gets i\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.ui-body > div.ui-list > div.ui-result:nth-of-type(3) > span.ui-ic \"T\"",
+    "msg": "1 line of text in drawn mocks read under 4.5:1 (1 colour pair), the worst \"T\" in #ffffff on #b26a2c at 4.21:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 108,
+   "layout": 4
+  }
+ },
+ "open": [
+  {
+   "check": "assets",
+   "where": "(the page)",
+   "msg": "the stylesheet assets/ui/window/fragment.css did not load (404): everything here was measured without it",
+   "fix": "fix the path, or remove the reference",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "assets"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "flush",
+   "where": "div.wrap > div.grid > div.span-7 > div.frame.frame--soft",
+   "msg": "its last line sits -52px above the lower edge of section#product, where the ground changes to section#features",
+   "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "flush"
+   ],
+   "wheres": [
+    "div.wrap > div.grid > div.span-7 > div.frame.frame--soft"
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "section#proof \"Work is connected. Your workspace should\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#proof \"Work is connected. Your workspace should\""
+   ]
+  },
+  {
+   "check": "copy-headline",
+   "where": "h1#hero-h \"Your work, in orbit.\"",
+   "msg": "\"Your work, in orbit.\" does not name what is sold (spatial workspace, spatial, workspace, from flags)",
+   "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headline"
+   ],
+   "wheres": [
+    "h1#hero-h \"Your work, in orbit.\""
+   ]
+  },
+  {
+   "check": "copy-fact",
+   "where": "h1#hero-h \"Your work, in orbit.\"",
+   "msg": "the first screen holds no number, price, date, place, platform or genre",
+   "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-fact"
+   ],
+   "wheres": [
+    "h1#hero-h \"Your work, in orbit.\""
+   ]
+  },
+  {
+   "check": "copy-headings",
+   "where": "div.grid > div.span-5 > div:nth-of-type(1) > h3 \"Every item is a node.\"",
+   "msg": "\"Every item is a node.\" names no product, part, place or section (9 headings like it; at most one brand line per page) (and 8 more like it: \"Everything you need. Not\", \"See the whole picture\", \"One place for every kind\", \"Find anything in a keyst\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "div.grid > div.span-5 > div:nth-of-type(1) > h3 \"Every item is a node.\""
+   ]
+  },
+  {
+   "check": "heading-scale",
+   "where": "div.grid > div.span-5 > div:nth-of-type(1) > h3 \"Every item is a node.\"",
+   "msg": "h3 headings in 2 sizes, 18px (\"See the whole picture\") to 28px (x1.56)",
+   "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "heading-scale"
+   ],
+   "wheres": [
+    "div.grid > div.span-5 > div:nth-of-type(1) > h3 \"Every item is a node.\""
+   ]
+  },
+  {
+   "check": "heading-scale",
+   "where": "div.wrap > div.grid.proof-band > div.span-3.proof-stat:nth-of-type(1) > strong \"4\"",
+   "msg": "the figure \"4\" is set at 72px, larger than the h1 (70.6px) (and 1 more like it: \"2D/3D\")",
+   "fix": "set figures below the h1: a stat reads as data, not as the headline",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "heading-scale"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.proof-band > div.span-3.proof-stat:nth-of-type(1) > strong \"4\""
+   ]
+  },
+  {
+   "check": "contrast",
+   "where": "div.ui-body > div.ui-list > label.ui-check:nth-of-type(3) > span.ui-check__label \"QA pass\"",
+   "msg": "body text over a effect reads at 1.1:1 at its worst tenth (needs 4.5:1) (and 2 more like it: \"Fri\", \"Publish release notes\")",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "div.ui-body > div.ui-list > label.ui-check:nth-of-type(3) > span.ui-check__label \"QA pass\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "div.grid > div.span-5 > div:nth-of-type(1) > p:nth-of-type(2) \"A project, a note, a task, a saved link.\"",
+   "msg": "body text in #5d6470 on #eef0f3 reads 5.22:1 (needs 7:1); 3 like it, like \"Open a node to see its\", \"Built for connected id\"",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "div.grid > div.span-5 > div:nth-of-type(1) > p:nth-of-type(2) \"A project, a note, a task, a saved link.\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#product / section#features",
+   "msg": "70px between these sections, -62% against the median 186px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#product / section#features"
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.hero-text > div.hero__c:nth-of-type(1) > div.btn-row > a.btn.btn--primary:nth-of-type(1) \"Open your universe\"",
+   "msg": "Tab stop 8, a \"Open your universe\": its focus change is faint: 2.4:1 against the ground, 3:1 needed",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.hero-text > div.hero__c:nth-of-type(1) > div.btn-row > a.btn.btn--primary:nth-of-type(1) \"Open your universe\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.hero-text > div.hero__c:nth-of-type(1) > div.btn-row > a.btn.btn--secondary:nth-of-type(2) \"See how it works\"",
+   "msg": "Tab stop 9, a \"See how it works\": its focus change is faint: 2.4:1 against the ground, 3:1 needed",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.hero-text > div.hero__c:nth-of-type(1) > div.btn-row > a.btn.btn--secondary:nth-of-type(2) \"See how it works\""
+   ]
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "gl-fallback",
+   "where": "main#top > section.hero.hero--centred > div.hero-aurora.aurora-bg--fallback \"Your work, in orbit.\"",
+   "msg": "with its shader rejected (as a strict GPU rejects a reserved word) the WebGL picture shows only the ground its stylesheet gives it (the same pixels with the canvas taken away): it needs a still fallback picture, not a bare gradient",
+   "fix": "give the WebGL piece a still fallback (a picture or a CSS ground) that shows when its shader fails to compile or link",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "gl-fallback"
+   ],
+   "wheres": [
+    "main#top > section.hero.hero--centred > div.hero-aurora.aurora-bg--fallback \"Your work, in orbit.\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#product \"The canvas A workspace that shows the sh\"",
+   "msg": "the section's content does not fit it: its content is 52px taller than the section (scrollHeight 952, clientHeight 900); its lowest content ends 903px below its top, past 828px (the section less 72px of bottom padding); 5 parts lie outside the section's box (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#product \"The canvas A workspace that shows the sh\"",
+    "section#product > div.wrap > div.grid \"Made for real work Every item is a node.\"",
+    "section#product > div.wrap > div.grid > div.span-7"
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "section#proof > div.wrap > div:nth-of-type(3) \"Projects. Notes. Tasks. Bookmarks. One c\"",
+   "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+   "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "section#proof > div.wrap > div:nth-of-type(3) \"Projects. Notes. Tasks. Bookmarks. One c\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "div.wrap > div.hero-text > div.hero__window > div.window-chrome \"Personal Universe 12 nodes live\"",
+   "msg": "a band: a box 89% of the section wide on a ground of its own that holds only text: the section's own ground is the band (SR-4)",
+   "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "div.wrap > div.hero-text > div.hero__window > div.window-chrome \"Personal Universe 12 nodes live\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#top > section.hero.hero--centred > div.hero-aurora",
+   "msg": "a child of section 1 beside its .wrap is no valid background layer: not img, picture, video or canvas (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#top > section.hero.hero--centred > div.hero-aurora"
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.grid > div.span-7 > div.connect-visual > div.connect-label \"Orbit launch 6 connections\"",
+   "msg": "1 text block starts on a left line at x 661, 581px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.grid > div.span-7 > div.connect-visual > div.connect-label \"Orbit launch 6 connections\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.hero-text > div.hero__window > div.window-chrome > span.window-title \"Personal Universe\"",
+   "msg": "1 text block starts on a left line at x 150, 70px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.hero-text > div.hero__window > div.window-chrome > span.window-title \"Personal Universe\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "section#proof > div.wrap > div.grid.proof-band \"4 node types in one canvas 2D/3D ways to\"",
+   "msg": "a row of 3 items: its last item ends at 1034px, the container's right line at 1360px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "section#proof > div.wrap > div.grid.proof-band \"4 node types in one canvas 2D/3D ways to\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "section#product > div.wrap > div.grid \"Made for real work Every item is a node.\"",
+   "msg": "the two columns of the split start 122px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)",
+   "fix": "top-align both columns of the split (align-items: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#product > div.wrap > div.grid \"Made for real work Every item is a node.\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "section#connections > div.wrap > div.grid \"Linked by you Connect any node to any ot\"",
+   "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 623, the first split's at 841 (SR-8)",
+   "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#connections > div.wrap > div.grid \"Linked by you Connect any node to any ot\""
+   ]
+  },
+  {
+   "check": "collide",
+   "where": "header.nav.nav--centre \"Skip to content ORBIT Open the canvas\"",
+   "msg": "at the top of the page the fixed bar covers the picture \"\": nothing scrolls it out from under the bar",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    390,
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "header.nav.nav--centre \"Skip to content ORBIT Open the canvas\""
+   ]
+  },
+  {
+   "check": "tap-size",
+   "where": "div.span-3.start-7 > ul > li:nth-of-type(1) > a \"The canvas\"",
+   "msg": "a 80x20px tap target (and 3 more like it on this screen): 5px from the next one (\"How it works\"), so a thumb lands on the wrong one",
+   "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+   "widths": [
+    390,
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "tap-size"
+   ],
+   "wheres": [
+    "div.span-3.start-7 > ul > li:nth-of-type(1) > a \"The canvas\""
+   ]
+  },
+  {
+   "check": "same-action",
+   "where": "div.hero-text > div.hero__c > div.btn-row > a.btn.btn--primary \"Open your universe\"",
+   "msg": "\"Open your universe\" appears 3 times in different looks: pill, fill #1f2de6 and pill, fill #eef0f3",
+   "fix": "draw one action the same way everywhere (only the nav copy may be one size smaller)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "same-action"
+   ],
+   "wheres": [
+    "div.hero-text > div.hero__c > div.btn-row > a.btn.btn--primary \"Open your universe\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "#features section.section \"How it works Everything you need\"",
+   "msg": "1741px, 2.06 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "#features section.section \"How it works Everything you need\""
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 25,
+ "at": "2026-12-15T14:13:21.327Z",
+ "openTold": true
+}

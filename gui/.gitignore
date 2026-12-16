@@ -1,0 +1,5 @@
+﻿# local browser profiles / caches
+.taste-skill/chrome-shoot/
+.unslop-anything/chrome-*/
+# scratch
+_probe2.mjs

@@ -1,0 +1,224 @@
+/* Jelly interaction (ported from React Bits JellyRadio, vanilla) */
+.jelly-radio {
+  --jr-chip: #1c1c1e;
+  --jr-active: #f5f5f5;
+  --jr-text: #f5f5f5;
+  --jr-active-text: #18181b;
+  --jr-gap: 8px;
+  --jr-radius: 18px;
+  --jr-h: 36px;
+  --jr-font: 13px;
+  --jr-px: 15px;
+  --jr-pad-x: 16px;
+  --jr-pad-y: 6px;
+  --jr-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jr-gap);
+  padding: var(--jr-pad-y) var(--jr-pad-x);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.jelly-radio[data-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.jelly-radio__chip {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+  transform-origin: 50% 50%;
+  display: inline-flex;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
+
+.jelly-radio__chip[data-on='true'] {
+  cursor: default;
+}
+
+.jelly-radio:not([data-disabled]) .jelly-radio__chip:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.jelly-radio__skin {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  height: var(--jr-h);
+  padding: 0 min(var(--jr-px), max(5px, 6vw - 14px));
+  letter-spacing: -0.015em;
+  box-shadow:
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 5%), transparent),
+    inset 0 0 0 1px light-dark(color-mix(in srgb, currentColor 8%, transparent), transparent),
+    0 2px 3px -1px rgb(0 0 0 / 8%);
+  border-radius: var(--jr-radius);
+  overflow: hidden;
+  background: var(--jr-chip);
+  color: var(--jr-text);
+  font-size: var(--jr-font);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    transform 160ms var(--jr-ease-out),
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.jelly-radio__skin::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--jr-text);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .jelly-radio__chip[data-on='false']:not(:disabled):hover .jelly-radio__skin::before {
+    opacity: 0.07;
+  }
+}
+
+.jelly-radio__chip:active .jelly-radio__skin {
+  transform: scale(0.97);
+}
+
+.jelly-radio__chip[data-on='true'] .jelly-radio__skin {
+  background: var(--jr-active);
+  color: var(--jr-active-text);
+}
+
+.jelly-radio__chip:focus-visible .jelly-radio__skin {
+  outline: 1.5px solid color-mix(in srgb, var(--jr-text) 50%, transparent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jelly-radio__chip:active .jelly-radio__skin {
+    transform: none;
+  }
+}
+
+/* Jelly press effect for standalone buttons */
+.jelly-press {
+  transform-origin: 50% 50%;
+  will-change: transform;
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.jelly-press:hover {
+  transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .jelly-press { transition: none !important; will-change: auto; }
+}
+
+/* --- ORBIT-specific adaptations (keep existing look, add jelly behavior) --- */
+.view-toggle-jelly {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 3px;
+  gap: 2px;
+}
+.view-toggle-jelly .jelly-radio__skin {
+  min-width: 44px;
+  font-weight: 600;
+  box-shadow: none;
+}
+.view-toggle-jelly .jelly-radio__chip[data-on='false'] .jelly-radio__skin {
+  background: transparent;
+}
+
+.palette__tabs.jelly-radio {
+  display: flex;
+  gap: 6px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+.palette__tabs .palette__tab.jelly-radio__chip {
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+.palette__tabs .palette__tab.jelly-radio__chip.is-active {
+  background: transparent;
+  color: inherit;
+}
+.palette__tabs .jelly-radio__skin {
+  box-shadow: none;
+  border: 1px solid transparent;
+  font-weight: 500;
+}
+.palette__tabs .jelly-radio__chip[data-on='false'] .jelly-radio__skin {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+}
+.palette__tabs .jelly-radio__chip[data-on='false']:hover .jelly-radio__skin {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.theme-options.jelly-radio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 0;
+  align-items: stretch;
+}
+.theme-options .jelly-radio__chip {
+  display: flex;
+  width: 100%;
+}
+.theme-options .theme-option__skin.jelly-radio__skin {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  padding: 10px;
+  height: auto;
+  width: 100%;
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  box-shadow: none;
+  white-space: normal;
+  overflow: visible;
+  font-size: 12px;
+}
+.theme-options .jelly-radio__chip:hover .theme-option__skin.jelly-radio__skin {
+  border-color: var(--line-strong);
+}
+.theme-options .jelly-radio__chip[data-on='true'] .theme-option__skin.jelly-radio__skin {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.theme-options .jelly-radio__chip:focus-visible .theme-option__skin.jelly-radio__skin {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

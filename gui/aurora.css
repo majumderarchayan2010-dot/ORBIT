@@ -1,0 +1,4 @@
+﻿/* Aurora background (vanilla port inspired by React Bits Aurora) */
+.aurora-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.aurora-bg canvas { display: block; width: 100%; height: 100%; }
+.aurora-bg--fallback { background: radial-gradient(120% 80% at 20% 10%, color-mix(in srgb, var(--p-accent) 18%, transparent), transparent 60%), radial-gradient(90% 70% at 80% 20%, rgba(120,170,255,.18), transparent 60%); }

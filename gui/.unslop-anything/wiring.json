@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "targets": [
+    "D:\\ORBIT\\gui\\landing.html"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "landing.html",
+      "file": "landing.html",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.googleapis.com",
+      "line": 20,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.gstatic.com",
+      "line": 21,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap",
+      "line": 22,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "assets/system.css",
+      "line": 23,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "assets/ui/cards.css",
+      "line": 24,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "assets/ui/base.css",
+      "line": 25,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "assets/motion/motion.css",
+      "line": 26,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "assets/backgrounds/backgrounds.css",
+      "line": 27,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "assets/layout/layout.css",
+      "line": 28,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "assets/icons/icon.css",
+      "line": 29,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "aurora.css",
+      "line": 30,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "#top",
+      "line": 176,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "#top",
+      "line": 177,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "#product",
+      "line": 179,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "#features",
+      "line": 180,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "#connections",
+      "line": 181,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "#proof",
+      "line": 182,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "index.html",
+      "line": 185,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "index.html",
+      "line": 202,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "#product",
+      "line": 203,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "index.html",
+      "line": 295,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "index.html",
+      "line": 538,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "index.html",
+      "line": 551,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "#top",
+      "line": 558,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "#product",
+      "line": 564,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "#features",
+      "line": 565,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "#connections",
+      "line": 566,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "index.html",
+      "line": 572,
+      "file": "landing.html"
+    },
+    {
+      "kind": "link",
+      "value": "#proof",
+      "line": 573,
+      "file": "landing.html"
+    },
+    {
+      "kind": "id",
+      "value": "top",
+      "line": 192,
+      "file": "landing.html"
+    },
+    {
+      "kind": "id",
+      "value": "hero-h",
+      "line": 199,
+      "file": "landing.html"
+    },
+    {
+      "kind": "id",
+      "value": "product",
+      "line": 271,
+      "file": "landing.html"
+    },
+    {
+      "kind": "id",
+      "value": "product-h",
+      "line": 276,
+      "file": "landing.html"
+    },
+    {
+      "kind": "id",
+      "value": "features",
+      "line": 302,
+      "file": "landing.html"
+    },
+    {
+      "kind": "id",
+      "value": "features-h",
+      "line": 307,
+      "file": "landing.html"
+    },
+    {
+      "kind": "id",
+      "value": "connections",
+      "line": 391,
+      "file": "landing.html"
+    },
+    {
+      "kind": "id",
+      "value": "connections-h",
+      "line": 396,
+      "file": "landing.html"
+    },
+    {
+      "kind": "id",
+      "value": "glow",
+      "line": 422,
+      "file": "landing.html"
+    },
+    {
+      "kind": "id",
+      "value": "softGlow",
+      "line": 426,
+      "file": "landing.html"
+    },
+    {
+      "kind": "id",
+      "value": "proof",
+      "line": 481,
+      "file": "landing.html"
+    },
+    {
+      "kind": "id",
+      "value": "proof-h",
+      "line": 486,
+      "file": "landing.html"
+    },
+    {
+      "kind": "id",
+      "value": "contact",
+      "line": 544,
+      "file": "landing.html"
+    },
+    {
+      "kind": "id",
+      "value": "close-h",
+      "line": 549,
+      "file": "landing.html"
+    }
+  ]
+}

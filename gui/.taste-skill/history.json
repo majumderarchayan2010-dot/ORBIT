@@ -1,0 +1,35 @@
+{
+  "palettes": [
+    "cool-grey-cobalt",
+    "white-mint-tiles"
+  ],
+  "types": [
+    "funnel",
+    "geist"
+  ],
+  "dealt": [
+    "funnel",
+    "schibsted",
+    "onest",
+    "bricolage",
+    "geist",
+    "familjen"
+  ],
+  "moments": [
+    {
+      "id": "liquid-type",
+      "at": "2026-12-14T15:07:12.710Z",
+      "seed": "72025497"
+    },
+    {
+      "id": "pinned-chapters",
+      "at": "2026-12-15T13:51:46.926Z",
+      "seed": "66d0030b"
+    },
+    {
+      "id": "counter-rolls",
+      "at": "2026-12-15T13:51:46.926Z",
+      "seed": "66d0030b"
+    }
+  ]
+}
