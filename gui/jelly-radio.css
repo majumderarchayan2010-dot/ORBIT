@@ -106,7 +106,7 @@
 }
 
 .jelly-radio__chip:focus-visible .jelly-radio__skin {
-  outline: 1.5px solid color-mix(in srgb, var(--jr-text) 50%, transparent);
+  outline: 2px solid var(--accent, #1f2de6);
   outline-offset: 3px;
 }
 
