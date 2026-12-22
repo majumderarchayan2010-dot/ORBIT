@@ -107,7 +107,7 @@ function borderPoint(g, tx, ty, pad = -3) {
 function edgePath(sx, sy, ex, ey, sign) {
   const dx = ex - sx, dy = ey - sy, len = Math.hypot(dx, dy) || 1;
   const nx = -dy / len, ny = dx / len;
-  const bend = sign * Math.min(34, len * .1);
+  const bend = sign * Math.min(40, len * .115);
   const c1x = sx + dx * .33 + nx * bend, c1y = sy + dy * .33 + ny * bend;
   const c2x = sx + dx * .67 + nx * bend, c2y = sy + dy * .67 + ny * bend;
   return {
@@ -117,7 +117,10 @@ function edgePath(sx, sy, ex, ey, sign) {
   };
 }
 
-function renderCanvas() {
+const REDUCE_MOTION = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+let enterTimer;
+
+function renderCanvas(opts) {
   const visible = visibleNodes();
   const w = world.clientWidth || viewport.clientWidth;
   const h = world.clientHeight || viewport.clientHeight;
@@ -125,13 +128,20 @@ function renderCanvas() {
   const links = {};
   EDGES.forEach(([a, b]) => { links[a] = (links[a] || 0) + 1; links[b] = (links[b] || 0) + 1; });
 
-  nodeLayer.innerHTML = visible.map((n, i) => {
-    const p = project(n, i, w, h);
-    projected.set(n.id, p);
+  /* Cards bloom outward from the hub: nearer nodes arrive first. */
+  const placed = visible.map((n, i) => ({ n, p: project(n, i, w, h) }));
+  placed.forEach(({ n, p }) => projected.set(n.id, p));
+  const hubNode = NODES.find(n => n.hub);
+  const origin = hubNode ? project(hubNode, 0, w, h) : { x: w / 2, y: h / 2 };
+  const dists = placed.map(({ p }) => Math.hypot(p.x - origin.x, p.y - origin.y));
+  const maxDist = Math.max(1, ...dists);
+
+  nodeLayer.innerHTML = placed.map(({ n, p }, i) => {
+    const delay = Math.round((dists[i] / maxDist) * 380);
     return `
     <button class="node-card${n.hub ? ' node-card--hub' : ''}${state.selectedId === n.id ? ' is-selected' : ''}"
       data-node="${n.id}" data-action="open-node"
-      style="left:${p.x.toFixed(1)}px;top:${p.y.toFixed(1)}px;--node-color:${n.color};--depth-scale:${p.scale.toFixed(3)};--lift:${(p.z * .32).toFixed(1)}px">
+      style="left:${p.x.toFixed(1)}px;top:${p.y.toFixed(1)}px;--node-color:${n.color};--depth-scale:${p.scale.toFixed(3)};--lift:${(p.z * .32).toFixed(1)}px;--enter-delay:${delay}ms">
       <span class="node-card__top">
         <span class="node-card__icon">${ICONS[n.type]||''}</span>
         <span class="node-card__type">${TYPE_LABEL[n.type] || n.type}</span>
@@ -141,6 +151,14 @@ function renderCanvas() {
       <span class="node-card__meta"><span>${n.meta}</span><span class="node-card__tag">${n.tag}</span></span>
     </button>`;
   }).join('');
+
+  if (!REDUCE_MOTION && !(opts && opts.silent)) {
+    nodeLayer.classList.remove('is-entering');
+    void nodeLayer.offsetWidth;
+    nodeLayer.classList.add('is-entering');
+    clearTimeout(enterTimer);
+    enterTimer = setTimeout(() => nodeLayer.classList.remove('is-entering'), 1500);
+  }
 
   renderEdges(visible, projected);
   document.getElementById('visibleCount').textContent = visible.length;
@@ -156,7 +174,8 @@ function renderEdges(visible, projected) {
   edgeLayer.setAttribute('height', h);
 
   const ids = new Set(visible.map(n => n.id));
-  edgeLayer.innerHTML = EDGES.filter(([a, b]) => ids.has(a) && ids.has(b)).map(([a, b], i) => {
+  const gradients = [];
+  const markup = EDGES.filter(([a, b]) => ids.has(a) && ids.has(b)).map(([a, b], i) => {
     const pa = projected.get(a), pb = projected.get(b);
     if (!pa || !pb) return '';
     const na = NODE_BY_ID.get(a), nb = NODE_BY_ID.get(b);
@@ -164,17 +183,42 @@ function renderEdges(visible, projected) {
     const gb = { x: pb.x, y: pb.y, w: (nb.hub ? HUB_W : NODE_W) * pb.scale, h: NODE_H * pb.scale };
     const [sx, sy] = borderPoint(ga, gb.x, gb.y);
     const [ex, ey] = borderPoint(gb, ga.x, ga.y);
-    const p = edgePath(sx, sy, ex, ey, i % 2 ? 1 : -1);
+    const sign = i % 2 ? 1 : -1;
+    const p = edgePath(sx, sy, ex, ey, sign);
     const highlight = state.selectedId === a || state.selectedId === b;
     const muted = !!state.selectedId && !highlight;
     const alpha = state.mode === '3d' ? .58 + (((pa.z + pb.z) / 2) / 76) * .34 : 1;
+    const gid = `edge-gradient-${a}-${b}`.replace(/[^a-zA-Z0-9_-]/g, '');
+    /* Highlighted edges read as tributaries of the selected node: brighter and flowing into it. */
+    const selectedIsA = state.selectedId === a;
+    const gx1 = selectedIsA ? ex : sx, gy1 = selectedIsA ? ey : sy;
+    const gx2 = selectedIsA ? sx : ex, gy2 = selectedIsA ? sy : ey;
+    gradients.push(`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${gx1.toFixed(1)}" y1="${gy1.toFixed(1)}" x2="${gx2.toFixed(1)}" y2="${gy2.toFixed(1)}">${
+      highlight
+        ? `<stop offset="0" stop-color="var(--accent)" stop-opacity=".34"/><stop offset=".42" stop-color="var(--accent)" stop-opacity=".92"/><stop offset="1" stop-color="var(--accent)"/>`
+        : `<stop offset="0" stop-color="var(--line-strong)" stop-opacity=".5"/><stop offset=".45" stop-color="var(--line-strong)"/><stop offset="1" stop-color="var(--line-strong)" stop-opacity=".55"/>`
+    }</linearGradient>`);
+
+    const flowPath = selectedIsA ? edgePath(ex, ey, sx, sy, sign).d : p.d;
+    let accents = '';
+    if (highlight && state.selectedId && !REDUCE_MOTION) {
+      accents = `
+        <circle class="edge__halo" cx="${p.mx.toFixed(1)}" cy="${p.my.toFixed(1)}" r="3.4"/>
+        <circle class="edge__pulse" cx="${p.mx.toFixed(1)}" cy="${p.my.toFixed(1)}" r="3"/>
+        <circle class="edge__bead" r="2.1"><animateMotion dur="3.6s" begin="${(-(i % 5) * .58 - .2).toFixed(2)}s" repeatCount="indefinite" path="${flowPath}"/></circle>
+        <circle class="edge__bead edge__bead--trail" r="1.35"><animateMotion dur="3.6s" begin="${(-(i % 5) * .58 - .34).toFixed(2)}s" repeatCount="indefinite" path="${flowPath}"/></circle>`;
+    } else if (highlight) {
+      accents = `<circle class="edge__pulse" cx="${p.mx.toFixed(1)}" cy="${p.my.toFixed(1)}" r="3"/>`;
+    }
+
     return `<g class="edge${highlight ? ' is-highlight' : ''}${muted ? ' is-muted' : ''}"
-      style="--edge-alpha:${alpha.toFixed(2)}" data-edge="${a}|${b}">
+      style="--edge-alpha:${alpha.toFixed(2)};--edge-stroke:url(#${gid});--pulse-delay:${((i % 6) * -.55).toFixed(2)}s" data-edge="${a}|${b}">
       <path class="edge__casing" d="${p.d}"/>
-      <path class="edge__line" d="${p.d}"/>
-      ${highlight ? `<circle class="edge__pulse" cx="${p.mx.toFixed(1)}" cy="${p.my.toFixed(1)}" r="3"/>` : ''}
+      <path class="edge__glow" d="${p.d}"/>
+      <path class="edge__line" pathLength="1" d="${p.d}"/>${accents}
     </g>`;
   }).join('');
+  edgeLayer.innerHTML = `<defs>${gradients.join('')}</defs>${markup}`;
 }
 
 /* Pan + zoom are the only world transforms in both modes. Projection is in JS,
@@ -300,7 +344,7 @@ function openInspector(id) {
   inspector.classList.add('is-open');
   inspector.setAttribute('aria-hidden', 'false');
   scrim.hidden = false;
-  renderCanvas();
+  renderCanvas({ silent: true });
   hooks.onNodeOpen(node);
 }
 function closeInspector() {
@@ -391,7 +435,7 @@ document.addEventListener('click', (e) => {
   if (action === 'switch-view') {
     state.view = actionEl.dataset.view;
     document.querySelectorAll('.nav-item[data-view]').forEach(i => i.classList.toggle('is-active', i === actionEl));
-    renderCanvas();
+    renderCanvas({ silent: true });
     hooks.onFilterChange(state.view);
     return;
   }
@@ -402,7 +446,7 @@ document.addEventListener('click', (e) => {
     const modeToggle = document.getElementById('modeToggle');
     if (modeToggle?._jellySelect) modeToggle._jellySelect(state.mode, false);
     viewport.classList.toggle('is-3d', state.mode === '3d');
-    renderCanvas();
+    renderCanvas({ silent: true });
     applyZoom();
     return;
   }
@@ -514,7 +558,7 @@ document.addEventListener('keydown', (e) => {
 
 /* Keep projection and connectors in sync with the real canvas size. */
 if (window.ResizeObserver) {
-  new ResizeObserver(() => renderCanvas()).observe(viewport);
+  new ResizeObserver(() => renderCanvas({ silent: true })).observe(viewport);
 } else {
   window.addEventListener('resize', renderCanvas);
 }
